@@ -1,15 +1,16 @@
-- key: Name
+- key: name
   value: nighthawk apps
-- key: Description
+- key: description
   value:
-    - privacy-preserving software
-    - apps free from surveillance
-    - privacy with ZKP, MPC & FHE
+    - we build sovereign software, not surveillance products
+    - audit the code; trust the math; privacy for all
+    - ZK · MPC · FHE: class-leading crypto in the open
+    - privacy focussed infrastructure for real users
   typed: true
 - key: blog
   value: nighthawkapps.com/blog
   url: /blog/
-- key: Contact
+- key: contact
   value:
     - key: email
       value: email@nighthawkapps.com
@@ -23,5 +24,5 @@
       url: https://x.com/nighthawkapps
     - value: nighthawkwallet
       url: https://x.com/NighthawkWallet
-    - value: linkedin
-      url: https://linkedin.com/company/nighthawkapps
+    - value: lightwalletd
+      url: https://x.com/lightwalletd
