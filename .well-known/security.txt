@@ -1,0 +1,8 @@
+Contact: mailto:nighthawkwallet@protonmail.com
+Contact: https://github.com/nighthawk-apps
+Expires: 2027-12-21T21:51:32Z
+Preferred-Languages: en
+Canonical: https://nighthawkapps.com/.well-known/security.txt
+Policy: https://nighthawkwallet.com/disclosure/
+# PGP fingerprint: 8c07e1261c5d9330287f4ec35aff0fd018b01972
+# No bug bounty program. Please report security vulnerabilities privately to Nighthawk only.
