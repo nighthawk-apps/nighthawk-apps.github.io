@@ -31,15 +31,19 @@ layout: default
 
 <div id="json">
   {% for pair in site.data.json %}
-  <div class="my ms">
+  <div class="my ms{% if pair.typed %} lines{% endif %}">
     {% if pair.typed -%}
-    <div id="strings">
+    {% assign last = forloop.last -%}
+    <span class="name">{{ quote_key }}<span class="key">{{ pair.key }}</span>{{ quote_key }}: <span class="list">[</span></span>
+    <div id="lines">
       {% for value in pair.value -%}
-      <span>{{ value }}</span>
-      {%- endfor %}
+      <p class="ms{% if forloop.first %} on{% endif %}">
+        {{ quote_value }}<span class="value">{{ value }}</span>{{ quote_value }}
+        {%- unless forloop.last -%}{{ comma }}{%- else -%}{%- unless last -%}<span class="single">{{ comma }}</span>{%- endunless -%}{%- endunless %}
+      </p>
+      {% endfor %}
     </div>
-    {{ quote_key }}<span class="key">{{ pair.key }}</span>{{ quote_key }}:
-    {{ quote_value }}<span class="value"><span id="typed"></span></span>{{ quote_value }}
+    <span class="list">]{% unless last %}{{ comma }}{% endunless %}</span>
     {%- elsif pair.value.first.key -%}
     {{ quote_key }}<span class="key">{{ pair.key }}</span>{{ quote_key }}: {
     {% for value in pair.value -%}
@@ -89,7 +93,7 @@ layout: default
     {{ quote_key }}<span class="key">{{ pair.key }}</span>{{ quote_key }}:
     {{ quote_value }}<span class="value">{{ pair.value }}</span>{{ quote_value }}
     {%- endif -%}
-    {%- unless forloop.last -%}
+    {%- unless forloop.last or pair.typed -%}
     {{ comma }}
     {%- endunless %}
   </div>
