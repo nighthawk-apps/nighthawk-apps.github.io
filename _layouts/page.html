@@ -1,0 +1,13 @@
+---
+layout: default
+---
+
+<nav class="crumb">
+  <a href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  <span class="punct">/</span>
+  <span class="here">{{ page.crumb | default: page.title }}</span>
+</nav>
+
+<article class="post-body">
+{{ content }}
+</article>

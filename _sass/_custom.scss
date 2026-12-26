@@ -331,3 +331,9 @@ main.document {
     color: inherit !important;
   }
 }
+
+/* German nouns keep their capital letters */
+.post-body:lang(de) h2,
+.post-body:lang(de) h3 {
+  text-transform: none;
+}
