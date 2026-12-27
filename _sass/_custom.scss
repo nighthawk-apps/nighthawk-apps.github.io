@@ -1,141 +1,20 @@
-/* Black and slate, named like the Open Color variables so _config.yml can use them */
+/* Blog / document pages — scrollable, same terminal palette */
 
-:root {
-  --oc-night: #0a0b0f;
-  --oc-slate: #12151c;
-  --oc-slate-line: #2a313d;
-  color-scheme: dark;
-}
-
-$panel: var(--oc-slate);
-$line: var(--oc-slate-line);
-$bright: var(--oc-green-2);
-
-@font-face {
-  font-family: "nighthawk rain";
-  font-display: swap;
-  font-style: normal;
-  font-weight: 400;
-  src: url("../webfonts/nighthawk-rain.woff2") format("woff2");
-}
-
-html {
-  background-color: $color_bg;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-::selection {
-  background: var(--oc-green-9);
-  color: var(--oc-white);
-}
-
-a {
-  text-underline-offset: 0.2em;
-}
-
-a:focus-visible {
-  outline: 2px solid $bright;
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-/* JSON: two characters per level, and long values wrap instead of running off the screen */
-
-#json {
-  white-space: normal;
-  overflow-wrap: anywhere;
-  line-height: 1.6;
-}
-
-.ms {
-  margin-left: 2ch;
-}
-
-/* Home page: the whole object on a slate panel in the middle of the screen */
-
-body.home {
-  display: grid;
-  place-items: center;
-  box-sizing: border-box;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: 0.75rem;
-}
-
-main.home {
-  position: static;
+body.blog main.document,
+body.post main.document,
+body.page main.document {
+  position: relative;
+  top: auto;
+  left: auto;
   transform: none;
-  box-sizing: border-box;
-  width: auto;
-  max-width: 100%;
-  padding: 1rem;
-  border: 1px solid $line;
-  border-radius: 12px;
-  background: $panel;
-  font-size: clamp(12.5px, 3.6vw, 18px);
-}
-
-@media (min-width: 576px) {
-  main.home {
-    padding: 1.75rem 2.25rem;
-  }
-}
-
-/* The lines of the description. As written they are a JSON array, all of them on the page.
-   With motion they lie on top of each other, one shows at a time, and the box keeps the size of the longest. */
-
-.single,
-.motion .list {
-  display: none;
-}
-
-.motion .single {
-  display: inline;
-}
-
-.motion #lines {
-  display: grid;
-  margin-left: 2ch;
-}
-
-.motion #lines p {
-  grid-area: 1 / 1;
-  margin-left: 0;
-  opacity: 0;
-}
-
-.motion #lines .on {
-  opacity: 1;
-}
-
-@media (min-width: 768px) {
-  .motion .lines {
-    display: flex;
-  }
-
-  .lines .name {
-    flex: none;
-  }
-
-  .motion #lines {
-    margin-left: 1ch;
-  }
-}
-
-/* Blog and other pages */
-
-main.document {
-  box-sizing: border-box;
-  width: 100%;
+  width: min(44rem, 92%);
+  margin: 2.5rem auto 4rem;
   max-width: 44rem;
-  margin: 0 auto;
-  padding: 2.5rem 1.125rem 4rem;
 }
 
 .crumb {
-  margin-bottom: 1.75rem;
-  line-height: 1.6;
+  margin-bottom: 2rem;
+  white-space: normal;
 }
 
 .crumb a {
@@ -153,59 +32,33 @@ main.document {
 }
 
 .blog-index {
-  font-size: clamp(12px, 4vw, 1em);
-}
-
-.blog-index .post-entry,
-.post-meta,
-.error {
-  padding: 1rem 1.125rem;
-  border: 1px solid $line;
-  border-radius: 10px;
-  background: $panel;
+  white-space: normal;
 }
 
 .blog-index .post-entry {
-  margin: 0.75rem 0;
-}
-
-.post-entry p,
-.post-meta .my {
-  margin-left: 4ch;
-  text-indent: -2ch;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
 }
 
 .post-meta {
-  margin-bottom: 2.25rem;
-  line-height: 1.6;
-}
-
-.post-meta .my {
-  margin: 0.25rem 0 0.25rem 2ch;
+  margin-bottom: 2rem;
+  white-space: normal;
 }
 
 .post-body {
   color: $color_value;
   text-transform: none;
   line-height: 1.65;
-  overflow-wrap: break-word;
+  white-space: normal;
 }
 
 .post-body h2,
 .post-body h3 {
-  color: $bright;
+  color: $color_key;
   text-transform: $transform_key;
-  font-weight: 400;
-  line-height: 1.35;
-  margin: 2.25rem 0 0.75rem;
-}
-
-.post-body h2 {
-  font-size: 1.25em;
-}
-
-.post-body h3 {
   font-size: 1.05em;
+  font-weight: 400;
+  margin: 2rem 0 0.75rem;
 }
 
 .post-body p {
@@ -223,7 +76,7 @@ main.document {
 }
 
 .post-body strong {
-  color: $bright;
+  color: $color_key;
   font-weight: 400;
 }
 
@@ -236,100 +89,28 @@ main.document {
   color: $color_hover;
 }
 
-.post-body code {
-  padding: 0.1em 0.35em;
-  border-radius: 4px;
-  background: $panel;
-  font-family: inherit;
-  font-size: 0.95em;
-  overflow-wrap: anywhere;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-.post-body table {
-  width: 100%;
-  margin: 0 0 1.25rem;
-  border: 1px solid $line;
-  border-collapse: collapse;
-  background: $panel;
-  font-size: clamp(11.5px, 3.3vw, 0.85em);
-  line-height: 1.4;
-}
-
-.post-body th,
-.post-body td {
-  padding: 0.6em clamp(0.3em, 1.4vw, 0.9em);
-  border-top: 1px solid $line;
-  text-align: left;
-  vertical-align: top;
-}
-
-.post-body th {
-  color: $bright;
-  font-weight: 400;
-}
-
 .post-body hr {
   border: 0;
-  border-top: 1px solid $line;
-  margin: 2.25rem 0;
+  border-top: 1px solid $color_punct;
+  margin: 2rem 0;
+  opacity: 0.4;
 }
 
 .post-body blockquote {
   margin: 0 0 1rem;
-  padding: 0.75rem 1rem;
+  padding-left: 1rem;
   border-left: 2px solid $color_punct;
-  background: $panel;
+  color: $color_punct;
 }
 
 .post-footer {
   margin-top: 3rem;
   padding-top: 1.5rem;
-  border-top: 1px solid $line;
+  border-top: 1px solid $color_punct;
 }
 
 .post-footer a {
   color: $color_value;
-}
-
-/* The text decodes when a page loads, see assets/js/decode.js.
-   Until the script has covered it, it is held back, and if the script never comes it shows after a moment. */
-
-.decode main {
-  opacity: 0;
-  animation: text-is-late 0s 1.5s forwards;
-}
-
-@keyframes text-is-late {
-  to {
-    opacity: 1;
-  }
-}
-
-.decode-cover {
-  position: absolute;
-  pointer-events: none;
-}
-
-.decode-wait,
-.decode-wait * {
-  color: transparent !important;
-}
-
-@media print {
-  .decode main {
-    opacity: 1;
-  }
-
-  .decode-cover {
-    display: none;
-  }
-
-  .decode-wait,
-  .decode-wait * {
-    color: inherit !important;
-  }
 }
 
 /* German nouns keep their capital letters */

@@ -4,7 +4,7 @@ baseurl: ""
 url: https://nighthawkapps.com
 
 lowercase: true
-color_bg: night # black and slate are defined in _sass/_custom.scss
+color_bg: gray-9
 color_punct: green-9
 color_key: green-4
 color_value: green-4

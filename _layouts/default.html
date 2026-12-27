@@ -5,16 +5,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0a0b0f" />
-  <script>
-    // "motion" turns on the changing description, "decode" holds the text back until decode.js covers it.
-    // With reduced motion there is neither, and on the way back to a page the text is simply there.
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const visit = performance.getEntriesByType("navigation")[0];
-      document.documentElement.classList.add("motion");
-      if (!visit || visit.type !== "back_forward") document.documentElement.classList.add("decode");
-    }
-  </script>
   <title>{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
 
 {% seo title=false %}
@@ -24,13 +14,10 @@
   <link rel="icon" type="image/png" sizes="16x16" href="{{ 'assets/favicon-16x16.png' | relative_url }}">
   <link rel="icon" type="image/svg+xml" sizes="any" href="{{ 'assets/favicon.svg' | relative_url }}">
   <link rel="manifest" href="{{ 'assets/site.webmanifest' | relative_url }}">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ 'assets/webfonts/hack-regular-subset.woff2' | relative_url }}">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ 'assets/webfonts/hack-italic-subset.woff2' | relative_url }}">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ 'assets/webfonts/nighthawk-rain.woff2' | relative_url }}">
   <link rel="stylesheet" href="{{ 'assets/css/normalize.css' | relative_url }}" />
   <link rel="stylesheet" href="{{ 'assets/css/open-color.css' | relative_url }}" />
   <link rel="stylesheet" href="{{ 'assets/css/styles.css' | relative_url }}" />
-  <script defer src="{{ 'assets/js/decode.js' | relative_url }}"></script>
+  <script src="{{ 'assets/js/typed.umd.js' | relative_url }}"></script>
 </head>
 
 <body class="{{ page.layout }}">
@@ -39,6 +26,18 @@
 {{ content }}
 
   </main>
+  <script>
+    if (document.getElementById("typed") && document.getElementById("strings")) {
+      new Typed("#typed", {
+        stringsElement: "#strings",
+        backSpeed: 10,
+        typeSpeed: 30,
+        backDelay: 1000,
+        loop: true,
+        smartBackspace: true,
+      });
+    }
+  </script>
 </body>
 
 </html>
